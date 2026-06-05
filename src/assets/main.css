@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    @apply font-sans antialiased;
+  }
+
+  /* ===== DARK MODE GLOBAL OVERRIDES ===== */
+  .dark .page-container {
+    @apply bg-background;
+  }
+
+  /* Inputs, Selects, Textareas — dark mode */
+  .dark input,
+  .dark select,
+  .dark textarea {
+    background-color: #0B0B02 !important;
+    color: #ffffff !important;
+    border-color: #3B3934 !important;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #B5AF9D !important;
+  }
+
+  .dark input:focus,
+  .dark select:focus,
+  .dark textarea:focus {
+    border-color: #E71506 !important;
+    --tw-ring-color: rgba(231, 21, 6, 0.2) !important;
+    box-shadow: 0 0 0 2px rgba(231, 21, 6, 0.2) !important;
+    outline: none !important;
+  }
+
+  /* Select option styling for dark mode */
+  .dark select option {
+    background-color: #221E1A;
+    color: #ffffff;
+  }
+
+  .dark select option:disabled {
+    color: #B5AF9D;
+  }
+
+  /* Tables in dark mode — force consistent */
+  .dark table thead tr {
+    background-color: rgba(59, 57, 52, 0.5) !important;
+  }
+
+  .dark table tbody tr {
+    background-color: transparent;
+  }
+
+  .dark table tbody tr:hover {
+    background-color: rgba(59, 57, 52, 0.3) !important;
+  }
+
+  .dark table th,
+  .dark table td {
+    border-color: #3B3934 !important;
+  }
+
+  .dark th {
+    color: #B5AF9D !important;
+  }
+
+  /* Divide colors for tbody */
+  .dark .divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-color: #3B3934 !important;
+  }
+
+  /* Progress bar tracks */
+  .dark .bg-gray-100 {
+    background-color: #3B3934 !important;
+  }
+
+  .dark .bg-gray-50\/80,
+  .dark .bg-gray-50\/50 {
+    background-color: rgba(59, 57, 52, 0.3) !important;
+  }
+}
+
+/* ===== @media print: FORCE LIGHT MODE — REGLA CRÍTICA DE NEGOCIO ===== */
+@media print {
+  html, body {
+    color-scheme: light !important;
+  }
+  html.dark, body.dark {
+    color-scheme: light !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

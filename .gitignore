@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# AI tooling — config local del desarrollador (rutas absolutas)
+.atl/
+
+# Artefactos SDD generados por IA para planificación
+openspec/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
